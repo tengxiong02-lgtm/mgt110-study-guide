@@ -4093,9 +4093,19 @@ function startQuizThree() {
 }
 
 
+function startExamFour() {
+  const examChapters = [10, 13, 14, 15];
+  currentQuestions = shuffleArray(
+    examChapters.flatMap(chapter =>
+      shuffleArray(questions.filter(q => q.chapter === chapter)).slice(0, 10)
+    )
+  );
+  startQuiz("Exam 4 — Practice Exam");
+}
+
 function startQuizFour() {
   currentQuestions = shuffleArray(
-    questions.filter(q => [14, 10, 15, 13].includes(q.chapter))
+    questions.filter(q => [10, 13, 14, 15].includes(q.chapter))
   );
   startQuiz("Quiz 4 — Mixed Practice");
 }
